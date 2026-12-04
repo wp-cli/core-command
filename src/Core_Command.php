@@ -95,6 +95,9 @@ class Core_Command extends WP_CLI_Command {
 
 		$updates = $this->get_updates( $assoc_args );
 
+		// Set by the HTTP API hooks that run during the version check.
+		$version_check_error = $this->get_version_check_error();
+
 		if ( $updates || 'table' !== $format ) {
 			$updates   = array_reverse( $updates );
 			$formatter = new Formatter(
@@ -102,12 +105,12 @@ class Core_Command extends WP_CLI_Command {
 				[ 'version', 'update_type', 'package_url' ]
 			);
 			$formatter->display_items( $updates );
-		} elseif ( $this->version_check_error ) {
+		} elseif ( $version_check_error ) {
 			// If there was an HTTP error during version check, show a warning
 			WP_CLI::warning(
 				sprintf(
 					'Failed to check for updates: %s',
-					$this->version_check_error->get_error_message()
+					$version_check_error->get_error_message()
 				)
 			);
 		} else {
@@ -1868,6 +1871,15 @@ EOT;
 			}
 		}
 		return array_values( $updates );
+	}
+
+	/**
+	 * Returns the HTTP API error encountered during the last version check, if any.
+	 *
+	 * @return \WP_Error|null
+	 */
+	private function get_version_check_error() {
+		return $this->version_check_error;
 	}
 
 	/**
