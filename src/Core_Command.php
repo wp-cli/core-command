@@ -818,9 +818,6 @@ class Core_Command extends WP_CLI_Command {
 
 		$defaults['locale'] = '';
 
-		/**
-		 * @var array{title: string, admin_user: string, admin_email: string, admin_password: string, locale: string} $args
-		 */
 		$args = wp_parse_args( $assoc_args, $defaults );
 
 		$public   = true;
