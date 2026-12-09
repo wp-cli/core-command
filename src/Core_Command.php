@@ -812,6 +812,9 @@ class Core_Command extends WP_CLI_Command {
 
 		$defaults['locale'] = '';
 
+		/**
+		 * @var array{title: string, admin_user: string, admin_email: string, admin_password: string, locale: string} $args
+		 */
 		$args = wp_parse_args( $assoc_args, $defaults );
 
 		$public   = true;
@@ -988,10 +991,13 @@ EOT;
 	// copied from populate_network()
 	private static function add_site_admins( $site_user ) {
 		$site_admins = [ $site_user->user_login ];
-		$users       = get_users( [ 'fields' => [ 'ID', 'user_login' ] ] );
+		/**
+		 * @var array<int, object{ID: numeric-string, user_login: string}> $users
+		 */
+		$users = get_users( [ 'fields' => [ 'ID', 'user_login' ] ] );
 		if ( $users ) {
 			foreach ( $users as $user ) {
-				if ( is_super_admin( $user->ID )
+				if ( is_super_admin( (int) $user->ID )
 					&& ! in_array( $user->user_login, $site_admins, true ) ) {
 					$site_admins[] = $user->user_login;
 				}
