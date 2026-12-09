@@ -774,6 +774,12 @@ class Core_Command extends WP_CLI_Command {
 		}
 	}
 
+	/**
+	 * Installs WordPress.
+	 *
+	 * @param array{url?: string, title: string, admin_user: string, admin_password?: string, admin_email: string, locale?: string, 'skip-email'?: bool, base?: string, subdomains?: bool, 'skip-config'?: bool} $assoc_args Associative arguments.
+	 * @return bool Whether WordPress was installed.
+	 */
 	private function do_install( $assoc_args ) {
 		/**
 		 * @var \wpdb $wpdb
