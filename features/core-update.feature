@@ -37,7 +37,6 @@ Feature: Update WordPress core
       6.2
       """
 
-  @require-php-7.0
   Scenario: Output in JSON format
     Given a WP install
     And these installed and active themes:
@@ -63,7 +62,6 @@ Feature: Update WordPress core
       [{"name":"core","old_version":"6.6","new_version":"6.8","status":"Updated"}]
       """
 
-  @require-php-7.0
   Scenario: Output in CSV format
     Given a WP install
     And these installed and active themes:
@@ -90,7 +88,6 @@ Feature: Update WordPress core
       core,6.6,6.8,Updated
       """
 
-  @require-php-7.0
   Scenario: Output in table format
     Given a WP install
     And these installed and active themes:
@@ -521,7 +518,6 @@ Feature: Update WordPress core
     And the wp-includes/SimplePie/src/Core.php file should not exist
     And the wp-includes/SimplePie/src/Decode directory should not exist
 
-  @require-php-7.2
   Scenario: Old files cleanup works when checksums unavailable
     Given a WP install
 
