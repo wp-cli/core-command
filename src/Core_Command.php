@@ -1080,12 +1080,12 @@ EOT;
 		$details = self::get_wp_details();
 
 		if ( ! Utils\get_flag_value( $assoc_args, 'extra' ) ) {
-			WP_CLI::line( $details['wp_version'] );
+			WP_CLI::line( (string) $details['wp_version'] );
 			return;
 		}
 
 		$match                   = [];
-		$found_version           = preg_match( '/(\d)(\d+)-/', $details['tinymce_version'], $match );
+		$found_version           = preg_match( '/(\d)(\d+)-/', (string) $details['tinymce_version'], $match );
 		$human_readable_tiny_mce = $found_version ? "{$match[1]}.{$match[2]}" : '';
 
 		echo Utils\mustache_render(
