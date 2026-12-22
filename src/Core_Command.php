@@ -720,7 +720,6 @@ class Core_Command extends WP_CLI_Command {
 			$domain = self::get_clean_basedomain();
 			self::create_initial_blog(
 				$assoc_args['site_id'],
-				$assoc_args['blog_id'],
 				$domain,
 				$assoc_args['base'],
 				$assoc_args['subdomains'],
@@ -957,7 +956,6 @@ EOT;
 	// copied from populate_network()
 	private static function create_initial_blog(
 		$network_id,
-		$blog_id,
 		$domain,
 		$path,
 		$subdomain_install,
@@ -1912,7 +1910,7 @@ EOT;
 				sprintf(
 					'HTTP request failed with status %d: %s',
 					$response['response']['code'],
-					isset( $response['response']['message'] ) ? $response['response']['message'] : 'Unknown error'
+					isset( $response['response']['message'] ) ? (string) $response['response']['message'] : 'Unknown error'
 				)
 			);
 		} else {
@@ -1928,13 +1926,13 @@ EOT;
 	 * Uses PHP_INT_MAX priority to run after test mocking and plugin modifications.
 	 *
 	 * @param false|array|WP_Error $response A preemptive return value of an HTTP request.
-	 * @param array                $args     HTTP request arguments.
+	 * @param array                $_args    HTTP request arguments (unused).
 	 * @param string               $url      The request URL.
 	 * @return false|array|WP_Error The response, unmodified.
 	 *
 	 * @phpstan-param HTTP_Response|WP_Error|false $response
 	 */
-	private function capture_version_check_error( $response, $args, $url ) {
+	private function capture_version_check_error( $response, $_args, $url ) {
 		if ( false === strpos( $url, 'api.wordpress.org/core/version-check' ) ) {
 			return $response;
 		}

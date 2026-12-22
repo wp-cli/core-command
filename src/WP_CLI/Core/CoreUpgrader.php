@@ -165,6 +165,8 @@ class CoreUpgrader extends DefaultCoreUpgrader {
 	 *                                     Default false.
 	 * }
 	 * @return string|false|WP_Error New WordPress version on success, false or WP_Error on failure.
+	 *
+	 * @phpstan-param array{pre_check_md5?: bool, attempt_rollback?: bool, do_rollback?: bool} $args
 	 */
 	public function upgrade( $current, $args = [] ) {
 		set_error_handler( [ __CLASS__, 'error_handler' ], E_USER_WARNING | E_USER_NOTICE );
