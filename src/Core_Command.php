@@ -720,7 +720,6 @@ class Core_Command extends WP_CLI_Command {
 			$domain = self::get_clean_basedomain();
 			self::create_initial_blog(
 				$assoc_args['site_id'],
-				$assoc_args['blog_id'],
 				$domain,
 				$assoc_args['base'],
 				$assoc_args['subdomains'],
@@ -957,7 +956,6 @@ EOT;
 	// copied from populate_network()
 	private static function create_initial_blog(
 		$network_id,
-		$blog_id,
 		$domain,
 		$path,
 		$subdomain_install,
@@ -1082,12 +1080,12 @@ EOT;
 		$details = self::get_wp_details();
 
 		if ( ! Utils\get_flag_value( $assoc_args, 'extra' ) ) {
-			WP_CLI::line( $details['wp_version'] );
+			WP_CLI::line( (string) $details['wp_version'] );
 			return;
 		}
 
 		$match                   = [];
-		$found_version           = preg_match( '/(\d)(\d+)-/', $details['tinymce_version'], $match );
+		$found_version           = preg_match( '/(\d)(\d+)-/', (string) $details['tinymce_version'], $match );
 		$human_readable_tiny_mce = $found_version ? "{$match[1]}.{$match[2]}" : '';
 
 		echo Utils\mustache_render(
@@ -1172,6 +1170,10 @@ EOT;
 
 		$start = $start + strlen( $var_name ) + 3;
 		$end   = strpos( $code, ';', $start );
+
+		if ( false === $end ) {
+			return null;
+		}
 
 		$value = substr( $code, $start, $end - $start );
 
@@ -1908,7 +1910,7 @@ EOT;
 				sprintf(
 					'HTTP request failed with status %d: %s',
 					$response['response']['code'],
-					isset( $response['response']['message'] ) ? $response['response']['message'] : 'Unknown error'
+					isset( $response['response']['message'] ) ? (string) $response['response']['message'] : 'Unknown error'
 				)
 			);
 		} else {
@@ -1924,13 +1926,13 @@ EOT;
 	 * Uses PHP_INT_MAX priority to run after test mocking and plugin modifications.
 	 *
 	 * @param false|array|WP_Error $response A preemptive return value of an HTTP request.
-	 * @param array                $args     HTTP request arguments.
+	 * @param array                $_args    HTTP request arguments (unused).
 	 * @param string               $url      The request URL.
 	 * @return false|array|WP_Error The response, unmodified.
 	 *
 	 * @phpstan-param HTTP_Response|WP_Error|false $response
 	 */
-	private function capture_version_check_error( $response, $args, $url ) {
+	private function capture_version_check_error( $response, $_args, $url ) {
 		if ( false === strpos( $url, 'api.wordpress.org/core/version-check' ) ) {
 			return $response;
 		}
@@ -2011,6 +2013,7 @@ EOT;
 		$new_filepaths = array_combine( array_map( 'strtolower', $new_filepaths ), $new_filepaths );
 
 		$old_filepaths_to_check = array_diff( $old_filepaths, $new_filepaths );
+		$files_to_remove        = [];
 
 		foreach ( $old_filepaths_to_check as $old_filepath_to_check ) {
 			$old_realpath = realpath( ABSPATH . $old_filepath_to_check );
