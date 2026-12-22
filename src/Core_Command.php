@@ -1173,6 +1173,10 @@ EOT;
 		$start = $start + strlen( $var_name ) + 3;
 		$end   = strpos( $code, ';', $start );
 
+		if ( false === $end ) {
+			return null;
+		}
+
 		$value = substr( $code, $start, $end - $start );
 
 		return trim( $value, " '" );
@@ -2011,6 +2015,7 @@ EOT;
 		$new_filepaths = array_combine( array_map( 'strtolower', $new_filepaths ), $new_filepaths );
 
 		$old_filepaths_to_check = array_diff( $old_filepaths, $new_filepaths );
+		$files_to_remove        = [];
 
 		foreach ( $old_filepaths_to_check as $old_filepath_to_check ) {
 			$old_realpath = realpath( ABSPATH . $old_filepath_to_check );
