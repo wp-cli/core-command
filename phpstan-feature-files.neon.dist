@@ -1,0 +1,17 @@
+# Opts this package into the static analysis of the PHP blocks in its feature files.
+#
+# The defaults in `wp-cli/wp-cli-tests` (`phpstan/feature-files.neon`) are applied
+# first, so this file only needs to hold package-specific overrides.
+
+parameters:
+	ignoreErrors:
+		# core-update-db.feature intentionally reads the WP_INSTALLING constant directly
+		# to verify that `wp core update-db` defines it.
+		-
+			identifier: constant.notFound
+			message: '#^Constant WP_INSTALLING not found\.$#'
+			path: '*/core-update-db.feature_L*.php'
+		-
+			identifier: phpstanWP.wpConstant.fetch
+			message: '#^Found usage of constant WP_INSTALLING\. Use wp_installing\(\) instead\.$#'
+			path: '*/core-update-db.feature_L*.php'
