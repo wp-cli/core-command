@@ -333,7 +333,9 @@ Feature: Update WordPress core
     Then STDOUT should be a number
 
   # This test downgrades to an older WordPress version, but the SQLite plugin requires 6.4+
-  @require-mysql
+  # Requires a stable release because checksum-based cleanup is skipped when downgrading from a development
+  # build, which leaves the Requests v2 library from the newer version behind.
+  @require-mysql @require-wp-stable
   Scenario: Make sure files are cleaned up with mixed case
     Given a WP install
     And these installed and active themes:
