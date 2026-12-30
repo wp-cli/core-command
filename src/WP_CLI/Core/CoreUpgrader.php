@@ -98,8 +98,15 @@ class CoreUpgrader extends DefaultCoreUpgrader {
 		/**
 		 * @var object{locale: string} $update
 		 */
-		$update    = $GLOBALS['wpcli_core_update_obj'];
-		$cache_key = "core/{$filename}-{$update->locale}.{$extension}";
+		$update = $GLOBALS['wpcli_core_update_obj'];
+
+		// Localized download URLs may already include the locale, as in "wordpress-6.5-de_DE.zip".
+		$locale_suffix = "-{$update->locale}";
+		if ( substr( $filename, -strlen( $locale_suffix ) ) !== $locale_suffix ) {
+			$filename .= $locale_suffix;
+		}
+
+		$cache_key = "core/{$filename}.{$extension}";
 
 		/**
 		 * @var false|string $cache_file
