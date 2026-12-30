@@ -188,6 +188,23 @@ Feature: Update WordPress core
       Downloading
       """
 
+  Scenario: Core update reuses the localized archive cached by core download
+    Given a WP install
+    And an empty cache
+
+    # May produce a warning if the checksums for the version being replaced cannot be retrieved, e.g. for a development build.
+    When I try `wp core download --version=6.5 --locale=de_DE --force`
+    Then the return code should be 0
+    And the {SUITE_CACHE_DIR}/core/wordpress-6.5-de_DE.zip file should exist
+
+    When I try `wp core update --version=6.5 --locale=de_DE --force`
+    Then the return code should be 0
+    And STDOUT should contain:
+      """
+      Using cached file '{SUITE_CACHE_DIR}/core/wordpress-6.5-de_DE.zip'...
+      """
+    And the {SUITE_CACHE_DIR}/core/wordpress-6.5-de_DE-de_DE.zip file should not exist
+
   @require-php-7.4
   Scenario: Don't run update when up-to-date
     Given a WP install
